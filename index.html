@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Status Color Changer</title>
+    <style>
+        /* Reset and center everything */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Styling for the centered text */
+        #status-text {
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            user-select: none;
+        }
+
+        /* State classes applied via JavaScript */
+        .is-focused {
+            background-color: #2ecc71; /* Vibrant Green */
+            color: #ffffff;
+        }
+
+        .is-blurred {
+            background-color: #e74c3c; /* Vibrant Red */
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="is-focused">
+
+    <div id="status-text">In Focus</div>
+
+    <script>
+        const body = document.body;
+        const statusText = document.getElementById('status-text');
+
+        function setFocus() {
+            body.className = 'is-focused';
+            statusText.textContent = 'In Focus';
+        }
+
+        function setBlur() {
+            body.className = 'is-blurred';
+            statusText.textContent = 'Out of Focus';
+        }
+
+        // 1. Handle standard window focus/blur events
+        window.addEventListener('focus', setFocus);
+        window.addEventListener('blur', setBlur);
+
+        // 2. Handle Page Visibility API (switching tabs or minimizing)
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                setBlur();
+            } else {
+                setFocus();
+            }
+        });
+
+        // Initialize state on load
+        if (document.hidden) {
+            setBlur();
+        } else {
+            setFocus();
+        }
+    </script>
+</body>
+</html>
